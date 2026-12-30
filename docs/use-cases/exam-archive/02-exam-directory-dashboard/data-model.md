@@ -15,7 +15,10 @@ The directory dashboard **reads typed public projections** and does not duplicat
      `slug`, `title`, `faculty`, `department`, `courseCode`, `term`, `sitting`, `anonymousPublic: true`, `questionCount`. **Explicitly omits** `userId`, `email`, `studentId`, `matriculationNumber`, `privateNotes`, and raw submission timestamps.
   3. **`AiPracticeExamCard` (`kind: "ai-practice-exam"`, `origin: "ai-generated"`):**
      `slug`, `title`, `faculty`, `department`, `courseCode`, `term`, `groundedInTerms`, `modelDisclosure`, `humanReviewed: true`, `disclosure: { en: "AI-generated practice exam", de: "KI-generierte Übungsklausur" }`.
+     *Projection invariant:* `humanReviewed: true` acts as the strict public-projection filter—unreviewed or newly edited sets stay hidden until an `academic-reviewer` approves that exact revision (matching [01-ai-practice-exam-generator](../../ai-exam-generation/01-ai-practice-exam-generator/data-model.md)).
+- **Fixture & validator alignment note:**
+  - `sitting`, `sourceLabel`, and `questionCount` on `PastExamCard` and `RecalledGroupCard` are not yet present in `fixtures/past-exam.json` or `fixtures/recalled-question.json`. Updating those synthetic fixtures and `scripts/audit/content.mjs` is tracked as an implementation task in [tasks.md](tasks.md).
 - **Uniqueness & invariants:**
-  - `slug` is unique across public routes.
+  - `slug` uniqueness is **global across all three origins** (matching the existing checks in `scripts/audit/content.mjs` and `test/content-audit.test.mjs`).
   - Term format strictly matches `/^\d{4}-(WS|SS)$/`.
   - Any official-mock-exam subtype or 4th `kind` requires an explicit update to this data model, rules, and `scripts/audit/content.mjs` after team approval.

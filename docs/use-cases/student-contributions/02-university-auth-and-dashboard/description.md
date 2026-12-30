@@ -27,12 +27,13 @@ This use case defines account registration, university email verification, login
 
 ## Proposed tech stack (for review)
 
-Not yet finalized until approved in this specification PR:
+Aligned with the chapter owner's review feedback (final sign-off pending):
 
-- **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Custom CSS + `styled-components`, `lucide-react` (icons), `recharts` (charts/analytics), `jspdf` (PDF generation for approved exports such as study/practice sheets).
-- **Backend:** Next.js 15 API Routes, Server Actions & Middleware (Node.js runtime).
-- **Auth & database:** Supabase (Supabase Auth for university email/password, verification, and password reset; PostgreSQL with Row Level Security for strict table isolation).
-- **Note for team review:** The chapter website reference snapshot (`docs/reference/website-aidd/`) uses Next.js 16+ and Tailwind CSS v4—confirm whether Studi AI intentionally standardizes on Next.js 15 + `styled-components` instead. Also confirm the EU hosting region (GDPR), validation library (e.g. `zod`), i18n library (`next-intl` or typed EN/DE dictionary), transactional email (Supabase SMTP / Resend), rate limiting, testing stack (Vitest + Playwright), and future LLM provider.
+- **Frontend:** Next.js 16+ (App Router), React 19, TypeScript, Tailwind CSS v4 (standardized with the chapter website reference snapshot in `docs/reference/website-aidd/` to avoid App Router SSR friction and keep onboarding consistent; replaces earlier Next.js 15 + `styled-components` draft proposal), `lucide-react` (icons), `recharts` (charts/analytics).
+- **Optional PDF export (`jspdf`):** Deferred until needed for cleared/synthetic practice sheets; must verify German umlauts (`ä/ö/ü/ß`) and math/LaTeX rendering before adoption, and never generate or re-host copyrighted past-exam PDFs (UrhG).
+- **Backend:** Next.js API Routes, Server Actions & Middleware (Node.js runtime).
+- **Auth & database:** **Supabase Auth** (`@supabase/ssr`, managing `auth.users`, adaptive password hashing, verification/reset tokens, and session cookies) + **Supabase PostgreSQL with Row Level Security (RLS)** hosted in an **EU region (GDPR)**. Our app stores only private `profiles`, `user_roles`, and `role_audit_log` tables referencing `auth.users.id`—never duplicate `passwordHash`, `sessions`, or `auth_tokens` tables.
+- **Additional items for confirmation:** validation library (e.g. `zod`), EN/DE i18n (`next-intl` or typed dictionary), custom SMTP provider for Supabase Auth emails (e.g. Resend), rate limiting, testing stack (Vitest + Playwright), and future LLM provider.
 
 ## Open decisions (confirm before implementation)
 

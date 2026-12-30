@@ -29,12 +29,13 @@ This use case builds on [01-faculty-exam-archive](../01-faculty-exam-archive/des
 
 ## Proposed tech stack (for review)
 
-Not yet finalized until approved in this specification PR:
+Aligned with the chapter owner's review feedback (final sign-off pending):
 
-- **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Custom CSS + `styled-components`, `lucide-react` (icons), `recharts` (faculty/term coverage analytics charts), `jspdf` (PDF export only for cleared/approved synthetic practice or summary sheets—never bypassing UrhG restrictions).
-- **Backend:** Next.js 15 API Routes, Server Actions & Middleware (Node.js runtime).
-- **Database & storage:** Supabase PostgreSQL with Row Level Security (RLS) keeping `past-exam`, `recalled-question`, and `ai-practice-exam` strictly separated; optional private Supabase Storage buckets only if file hosting receives separate clearance.
-- **Note for team review:** Confirm Next.js 15 + `styled-components` vs. the chapter website reference snapshot (`docs/reference/website-aidd/`, which uses Next.js 16+ and Tailwind CSS v4), plus EU region/hosting, validation (`zod`), EN/DE i18n, search/indexing, and testing tools (Vitest + Playwright).
+- **Frontend:** Next.js 16+ (App Router), React 19, TypeScript, Tailwind CSS v4 (standardized with `docs/reference/website-aidd/` to avoid App Router SSR friction and keep onboarding consistent; replaces earlier Next.js 15 + `styled-components` draft proposal), `lucide-react` (icons), `recharts` (faculty/term coverage analytics charts).
+- **Optional PDF export (`jspdf`):** Deferred until needed for cleared/synthetic practice or summary sheets; must verify German umlauts (`ä/ö/ü/ß`) and math/LaTeX rendering before committing to `jspdf`, and never generate or re-host copyrighted past-exam PDFs (UrhG).
+- **Backend:** Next.js API Routes, Server Actions & Middleware (Node.js runtime).
+- **Database & storage:** Supabase PostgreSQL with Row Level Security (RLS) hosted in an **EU region (GDPR)**, keeping `past-exam`, `recalled-question`, and `ai-practice-exam` strictly separated; optional private Supabase Storage buckets only if file hosting receives separate clearance.
+- **Additional items for confirmation:** validation (`zod`), EN/DE i18n, search/indexing, caching/invalidation strategy, and testing tools (Vitest + Playwright).
 
 ## Open decisions (confirm before implementation)
 
