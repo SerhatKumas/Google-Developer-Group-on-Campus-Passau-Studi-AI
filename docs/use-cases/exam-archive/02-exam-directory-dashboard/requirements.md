@@ -1,0 +1,12 @@
+# Requirements
+
+- **D1 (Full taxonomy browsing):** Support browsing and filtering across every faculty, department, course/lesson (`courseCode` + localized title), and semester term (`YYYY-WS` / `YYYY-SS`) using a single versioned server-side catalog. Handle courses mapped to multiple departments and historical course/department renames without breaking older links.
+- **D2 (Strict origin separation):** Keep `past-exam` (`archive-metadata`), `recalled-question` (`student-recalled`), and `ai-practice-exam` (`ai-generated`) strictly separated in storage queries, API payloads, counts, tabs, and visual badges. Never sum them together as "official past exams" or present recalled/AI entries as official papers.
+- **D3 (Clear labeling & disclosures):**
+  - `past-exam`: show `Past exam` / `Altklausur`, source name, and rights/access note before following a link.
+  - `recalled-question`: show `Student recollection` / `Gedächtnisprotokoll`, `anonymousPublic: true`, and an incomplete-memory warning. Omit all contributor identity fields.
+  - `ai-practice-exam`: show exact bilingual label (`AI-generated practice exam` / `KI-generierte Übungsklausur`), `groundedInTerms`, `modelDisclosure`, `humanReviewed` status, and a possible-errors warning.
+- **D4 (Approval & takedown integrity):** Display only records whose latest approval matches the exact published revision (`moderator` for `past-exam` and `recalled-question`; `academic-reviewer` for `ai-practice-exam`). Recheck visibility on every read, detail view, search hit, and redirect so withdrawn items disappear immediately per the [moderation and takedown runbook](../../../runbooks/exam-moderation-and-takedown.md).
+- **D5 (Empty coverage vs. errors):** Explicitly distinguish a valid faculty/course/term that currently has zero approved records from an invalid filter (`400`) or backend failure (`5xx`).
+- **D6 (Localization, accessibility & math):** Support English and German across all navigation, filters, term formatting (for example `2025/26` for `2025-WS`), badges, disclaimers, empty states, and errors. Support full keyboard navigation, screen-reader announcements for filter/result updates, and accessible descriptions for any math or course notation.
+- **D7 (Reporting path):** Provide a report action on every displayed entry so students can flag copyright issues, personal data, incorrect taxonomy, or exam-integrity concerns directly into a restricted moderation queue.
